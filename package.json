@@ -1,0 +1,1 @@
+{"name":"qrcodeeazy","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs","start":"python3 -m http.server 8080 --directory docs"},"dependencies":{"qrcode":"1.5.4"},"devDependencies":{"esbuild":"0.28.1","jsqr":"1.4.0","@resvg/resvg-js":"2.6.2"}}

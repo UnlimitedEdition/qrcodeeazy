@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<title>QRCodeEazy — QR etikete za servis i opremu</title>
+<meta name="description" content="Napravite seriju QR servisnih etiketa sa oznakom uređaja. Kupac skenira i otvara poziv, WhatsApp ili vaš sajt. A4 i SVG izvoz bez naloga.">
+<meta property="og:title" content="QRCodeEazy — QR etikete za servis i opremu">
+<meta property="og:description" content="Sa uređaja pravo do servisa: serijske oznake, poziv, WhatsApp ili veb adresa, A4 i SVG izvoz.">
+<link rel="stylesheet" href="./app.css">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+<header class="top shell">
+  <a href="./" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>QRCode<span>Eazy</span></a>
+  <nav aria-label="Glavni meni"><a href="#studio">Studio</a><a href="#izrada">Izrada po meri</a></nav>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow"><span></span> Za servise, montere i male radionice</p>
+      <h1 id="title">Od uređaja<br>pravo do <em>servisa.</em></h1>
+      <p class="intro">Kupac skenira etiketu i odmah otvara poziv, WhatsApp poruku sa oznakom uređaja ili stranicu koju izaberete.</p>
+      <a class="primary button" href="#studio">Napravi etikete</a>
+    </div>
+    <aside class="hero-note" aria-label="Glavne mogućnosti">
+      <div class="stamp">RADIONICA<span> 01 / QR</span></div>
+      <p>Jedan unos. Cela serija.</p>
+      <ul><li><strong>01</strong> Numeriši do 100 uređaja</li><li><strong>02</strong> Proveri mere pre štampe</li><li><strong>03</strong> Odštampaj A4 ili preuzmi SVG</li></ul>
+    </aside>
+  </section>
+  <section class="studio" id="studio" aria-labelledby="studio-title">
+    <div class="section-heading"><div><p class="eyebrow">Studio za etikete</p><h2 id="studio-title">Tvoja prva serija</h2></div><button id="demo" class="text-button" type="button">Vrati demo podatke</button></div>
+    <div class="workspace">
+      <form id="settings" class="panel" autocomplete="off">
+        <fieldset><legend><b>01</b> Šta piše na etiketi?</legend>
+          <div class="fields">
+            <label>Naziv servisa <input name="brand" required maxlength="32" value="Servis Primer"></label>
+            <label>Vrsta uređaja <input name="equipment" maxlength="28" value="Klima uređaj"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend><b>02</b> Šta radi QR kod?</legend>
+          <label>Akcija <select name="mode"><option value="web">Otvori veb stranicu</option><option value="wa">Otvori WhatsApp poruku</option><option value="tel">Pozovi servis</option></select></label>
+          <label><span id="target-label">HTTPS adresa</span><input name="target" value="https://example.com/servis" required spellcheck="false" inputmode="url" aria-describedby="target-tip"></label>
+          <p class="hint" id="target-tip">Statički QR. Link se ne može promeniti na već odštampanoj etiketi.</p>
+          <label class="check" id="track-wrap"><input type="checkbox" name="trackCode" checked> Dodaj oznaku uređaja adresi</label>
+        </fieldset>
+        <fieldset><legend><b>03</b> Priprema štampe</legend>
+          <div class="fields triple">
+            <label>Prefiks <input name="prefix" maxlength="12" value="KL-" spellcheck="false"></label>
+            <label>Početni broj <input name="start" type="number" min="0" max="999999" step="1" value="1" required></label>
+            <label>Količina <input name="count" type="number" min="1" max="100" step="1" value="12" required></label>
+          </div>
+          <div class="fields">
+            <label>Format etikete <select name="format"><option value="compact">58 × 34 mm</option><option value="standard" selected>85 × 40 mm</option><option value="large">90 × 50 mm</option></select></label>
+            <label>Rezolucija štampača <select name="dpi"><option value="203">203 dpi</option><option value="300" selected>300 dpi</option><option value="600">600 dpi</option></select></label>
+          </div>
+        </fieldset>
+        <p class="hint foot">Nema naloga. Podaci iz obrasca se obrađuju u ovom pregledaču i ne šalju se na naš server.</p>
+      </form>
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="preview-heading"><h3 id="preview-title">Pregled etikete</h3><span id="shape">85 × 40 mm</span></div>
+        <div class="canvas"><img id="preview" alt="Pregled etikete sa QR kodom"></div>
+        <label class="label-select">Etiketa u seriji <select id="pick"></select></label>
+        <div id="readout" class="readout" aria-live="polite"><strong>Provera štampe</strong><span id="metrics"></span></div>
+        <p id="error" role="status" class="error" hidden></p>
+        <div class="actions">
+          <button class="primary button" type="button" id="print">Štampaj A4 / Sačuvaj PDF</button>
+          <button class="secondary button" type="button" id="download">Preuzmi ovu etiketu (SVG)</button>
+        </div>
+        <p class="hint">Štampaj na 100% („stvarna veličina“), bez zaglavlja i podnožja. Prvo probaj jednu etiketu na telefonu i materijalu koji ćeš koristiti.</p>
+      </section>
+    </div>
+  </section>
+  <section class="offer" id="izrada" aria-labelledby="offer-title">
+    <div><p class="eyebrow">Za radionice i firme</p><h2 id="offer-title">Hoćeš svoju seriju po meri?</h2><p>Pošalji zahtev za ponudu ako želiš etikete u bojama brenda, sa većim brojem oznaka ili pripremom za izradu. Cena i rok se dogovaraju prema količini i materijalu.</p></div>
+    <a class="button primary" id="quote" href="mailto:mtosic0450@gmail.com?subject=Upit%20za%20QRCodeEazy%20etikete" target="_blank" rel="noopener">Zatraži ponudu</a>
+  </section>
+</main>
+<footer class="shell site-footer"><span>QRCodeEazy · Toške Programer</span><p>Statički kodovi. Podaci o uređaju nisu servisna istorija.</p></footer>
+<div id="print-pages" aria-hidden="true"></div>
+<noscript><p class="shell">Za pravljenje etiketa potrebno je uključiti JavaScript. Podaci se obrađuju lokalno u pregledaču.</p></noscript>
+<script defer src="./app.js"></script>
+</body>
+</html>
